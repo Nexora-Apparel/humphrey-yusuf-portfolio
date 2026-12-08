@@ -40,4 +40,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 5f9fd1855dd738b21e1bc76ba97219be
-          command: deploy
+          command: deploy ./worker.js

@@ -309,6 +309,43 @@ body.hero-reveal-fallback .hero-wordmark{
  transform:translate3d(-50%,var(--wordmark-parallax,0px),0)!important;
 }
 
+
+/* Emergency visibility recovery: native document flow and scroll, no intro gate. */
+html{scroll-behavior:smooth!important;overflow-x:hidden}
+body,body.intro-locked{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:auto!important}
+#intro-stage{display:none!important;opacity:0!important;visibility:hidden!important}
+.site{position:relative!important;opacity:1!important;transform:none!important;visibility:visible!important}
+#particles{position:fixed!important;inset:0!important;z-index:10!important;pointer-events:none!important}
+.hero-grid>div:first-child,.hero-grid>div:first-child>*,.hero-grid>.portrait,.hero-wordmark,
+.reveal,.reveal.visible,.site *{
+ visibility:visible;
+}
+.hero-grid>div:first-child,.hero-grid>div:first-child>*,.hero-grid>.portrait,
+.hero-wordmark,.reveal{
+ opacity:1!important;clip-path:none!important;filter:none!important;
+}
+.hero-grid>div:first-child,.hero-grid>.portrait,.reveal{
+ transform:none!important;animation:none!important;
+}
+.hero-wordmark{
+ left:50%!important;width:100%!important;max-width:100%!important;overflow:hidden!important;
+ font-size:clamp(3.2rem,15vw,9.5rem)!important;letter-spacing:-.04em!important;
+ line-height:.9!important;white-space:nowrap!important;
+ transform:translateX(-50%)!important;
+}
+.hero h1 .hello{display:block!important}
+.hero h1 .name{display:inline-block!important;font-size:clamp(1.35rem,6.2vw,2.5rem)!important;padding:4px 10px!important;max-width:100%;overflow-wrap:anywhere}
+.portrait img{filter:none!important;opacity:1!important;mix-blend-mode:normal!important;object-fit:cover!important;object-position:center 15%!important}
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ .hero-grid>.portrait{aspect-ratio:4/3!important;max-height:340px!important;width:100%!important}
+ .actions{display:flex!important;flex-wrap:nowrap!important;width:100%!important;gap:8px!important}
+ .actions .btn{flex:1 1 0!important;width:50%!important;min-width:0!important;justify-content:center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body class="intro-locked">
@@ -409,7 +446,8 @@ body.hero-reveal-fallback .hero-wordmark{
     const dx=pointer.x-p.x,dy=pointer.y-p.y,d=hypot(dx,dy);
     if(d<300){const pull=(1-d/300)*.00095;ax+=dx*pull;ay+=dy*pull}
    }
-   const scrollKick=clamp(scrollInfluence*.00035,-.09,.09);ax+=scrollKick;ay+=Math.abs(scrollKick)*.08;\n   const accel=hypot(ax,ay);if(accel>.075){ax=ax/accel*.075;ay=ay/accel*.075}
+   const scrollKick=clamp(scrollInfluence*.00035,-.09,.09);ax+=scrollKick;ay+=Math.abs(scrollKick)*.08;
+   const accel=hypot(ax,ay);if(accel>.075){ax=ax/accel*.075;ay=ay/accel*.075}
    p.vx+=ax;p.vy+=ay;
    const speed=hypot(p.vx,p.vy);
    if(speed>2.4){p.vx=p.vx/speed*2.4;p.vy=p.vy/speed*2.4}
@@ -429,61 +467,19 @@ body.hero-reveal-fallback .hero-wordmark{
  if(!reduced)raf=requestAnimationFrame(animate);
  else{particles.forEach(drawTriangle)}
 
- // Weighted scroll controller: wheel and touch input feed one RAF interpolator.
- if(!reduced){
-  let currentScroll=window.scrollY,targetScroll=window.scrollY,scrollVelocity=0,lastScroll=currentScroll;
-  let engineActive=false,touchY=null,scrollRaf=0;
-  const maxScroll=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
-  const clampScroll=v=>Math.max(0,Math.min(maxScroll(),v));
-  const activateEngine=()=>{engineActive=true;if(!scrollRaf)scrollRaf=requestAnimationFrame(scrollFrame)};
-  function scrollFrame(){
-   currentScroll+=(targetScroll-currentScroll)*0.085;
-   const delta=currentScroll-lastScroll;scrollVelocity=scrollVelocity*.78+delta*.22;scrollInfluence=scrollVelocity;
-   lastScroll=currentScroll;
-   if(Math.abs(targetScroll-currentScroll)<.35&&Math.abs(scrollVelocity)<.12){
-    currentScroll=targetScroll;scrollVelocity=0;engineActive=false;scrollRaf=0;
-   }else scrollRaf=requestAnimationFrame(scrollFrame);
-   if(Math.abs(delta)>.01)window.scrollTo(0,currentScroll);
-   const heroShift=Math.max(-34,Math.min(34,-currentScroll*.035+scrollVelocity*1.6));
-   const portraitShift=Math.max(-18,Math.min(18,currentScroll*.012+scrollVelocity*.75));
-   const cardShift=Math.max(-9,Math.min(9,scrollVelocity*.42));
-   document.documentElement.style.setProperty('--wordmark-parallax',heroShift.toFixed(2)+'px');
-   document.documentElement.style.setProperty('--portrait-parallax',portraitShift.toFixed(2)+'px');
-   document.documentElement.style.setProperty('--card-parallax',cardShift.toFixed(2)+'px');
-   document.documentElement.style.setProperty('--module-parallax',(-cardShift*.7).toFixed(2)+'px');
-  }
-  addEventListener('wheel',e=>{
-   if(e.ctrlKey)return;
-   e.preventDefault();
-   const factor=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
-   targetScroll=clampScroll(targetScroll+e.deltaY*factor);activateEngine();
-  },{passive:false});
-  addEventListener('touchstart',e=>{if(e.touches.length===1)touchY=e.touches[0].clientY},{passive:true});
-  addEventListener('touchmove',e=>{
-   if(touchY===null||e.touches.length!==1)return;
-   const nextY=e.touches[0].clientY,delta=touchY-nextY;touchY=nextY;
-   if(Math.abs(delta)>0){e.preventDefault();targetScroll=clampScroll(targetScroll+delta);activateEngine()}
-  },{passive:false});
-  addEventListener('touchend',()=>{touchY=null},{passive:true});
-  addEventListener('touchcancel',()=>{touchY=null},{passive:true});
-  addEventListener('scroll',()=>{
-   if(!engineActive){currentScroll=targetScroll=window.scrollY;lastScroll=currentScroll}
-  },{passive:true});
-  document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
-   const id=link.getAttribute('href').slice(1),dest=document.getElementById(id);
-   if(!dest)return;
-   e.preventDefault();history.replaceState(null,'','#'+id);
-   targetScroll=clampScroll(dest.getBoundingClientRect().top+window.scrollY-78);activateEngine();
-  }));
-  addEventListener('keydown',e=>{
-   if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&
-      !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
-    let amount=e.key==='ArrowDown'?80:e.key==='ArrowUp'?-80:e.key==='PageDown'?innerHeight*.85:e.key==='PageUp'?-innerHeight*.85:e.key==='Home'?-maxScroll():e.key==='End'?maxScroll():innerHeight*.85;
-    if(e.key==='Home')targetScroll=0;else if(e.key==='End')targetScroll=maxScroll();else targetScroll=clampScroll(targetScroll+amount);
-    e.preventDefault();activateEngine();
-   }
+ // Native browser scrolling with passive velocity sampling; no scroll interception.
+ let previousY=window.scrollY,previousTime=performance.now(),velocity=0,parallaxFrame=0;
+ addEventListener('scroll',()=>{
+  const now=performance.now(),y=window.scrollY,dt=Math.max(1,now-previousTime);
+  velocity=velocity*.72+((y-previousY)/dt)*.28;
+  previousY=y;previousTime=now;
+  if(!parallaxFrame)parallaxFrame=requestAnimationFrame(()=>{
+   parallaxFrame=0;
+   const shift=Math.max(-7,Math.min(7,velocity*34));
+   document.documentElement.style.setProperty('--card-parallax',shift.toFixed(2)+'px');
+   document.documentElement.style.setProperty('--module-parallax',(-shift*.65).toFixed(2)+'px');
   });
- }
+ },{passive:true});
 
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});

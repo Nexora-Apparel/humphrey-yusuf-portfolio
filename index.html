@@ -92,6 +92,50 @@ body.hero-motion .hero-wordmark{animation:wordmarkSpring .65s cubic-bezier(.22,1
 .reveal.visible{opacity:1;transform:translateY(0) scale(1)}
 @media(prefers-reduced-motion:reduce){#intro-stage{display:none!important}body.intro-locked{overflow:auto!important;height:auto;touch-action:auto}.hero-grid>div:first-child>*,.hero-grid>.portrait{opacity:1!important;animation:none!important}.hero-wordmark{opacity:.17;animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
 
+
+/* Portrait, intro camera reveal, cohesive 18-particle school, and directional assembly */
+:root{--red:#E11D48}
+#intro-stage{position:fixed;inset:0;z-index:9999;background:#000;opacity:1;visibility:visible;pointer-events:none;transition:opacity .55s ease,visibility 0s linear .55s}
+#intro-stage.intro-fade{opacity:0;visibility:hidden}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;opacity:.92}
+.site{position:relative;z-index:1;transform:scale(1.22);transform-origin:50% 0;opacity:0;will-change:transform,opacity}
+body.page-assembled .site{animation:cameraAssemble .85s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes cameraAssemble{from{transform:scale(1.22);opacity:0}to{transform:scale(1);opacity:1}}
+.portrait{border-color:#E11D48;box-shadow:0 0 0 1px #E11D4840,0 20px 75px #E11D4845,0 0 45px #E11D4826;isolation:isolate}
+.portrait img{object-fit:cover;filter:grayscale(1) contrast(1.42) brightness(1.04);mix-blend-mode:normal;opacity:1}
+.portrait:before{inset:0;border:0;background:linear-gradient(145deg,#E11D4868 0%,#E11D4820 42%,#09090918 100%);mix-blend-mode:color;z-index:1}
+.portrait:after{inset:15px;border:1px solid #E11D48a0;box-shadow:0 0 34px #E11D4840 inset}
+.hero-wordmark{z-index:0;top:104px;left:50%;width:100%;font-size:clamp(3.2rem,15vw,9rem);line-height:.9;letter-spacing:-.085em;white-space:nowrap;text-align:center;color:#E11D48;opacity:.42;pointer-events:none}
+.hero-grid{position:relative;z-index:1}
+.hero-grid>div:first-child{opacity:0;transform:translateX(-45px)}
+.hero-grid>.portrait{opacity:0;transform:translateX(45px)}
+body.page-assembled .hero-grid>div:first-child{animation:bioSlide .72s cubic-bezier(.16,1,.3,1) .08s forwards}
+body.page-assembled .hero-grid>.portrait{animation:portraitSlide .78s cubic-bezier(.16,1,.3,1) .16s forwards}
+body.page-assembled .hero-wordmark{animation:bannerDrop .72s cubic-bezier(.16,1,.3,1) .02s both}
+@keyframes bioSlide{from{opacity:0;transform:translateX(-45px)}to{opacity:1;transform:translateX(0)}}
+@keyframes portraitSlide{from{opacity:0;transform:translateX(45px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bannerDrop{from{opacity:0;transform:translate(-50%,-50px)}to{opacity:.42;transform:translate(-50%,0)}}
+.reveal{opacity:0;transform:translateX(var(--reveal-x,0)) translateY(24px);filter:none;transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateX(0) translateY(0)}
+.cards>.reveal:nth-child(odd),.matrix>.reveal:nth-child(odd),.principles>.reveal:nth-child(odd),.architecture>.reveal:nth-child(odd){--reveal-x:-28px}
+.cards>.reveal:nth-child(even),.matrix>.reveal:nth-child(even),.principles>.reveal:nth-child(even),.architecture>.reveal:nth-child(even){--reveal-x:28px}
+@media(max-width:800px){
+ .hero-wordmark{top:83px;font-size:clamp(3.2rem,15vw,9rem);opacity:.46;letter-spacing:-.09em}
+ .hero{padding-top:158px}
+ .hero-grid{gap:38px}
+}
+@media(max-width:520px){
+ .hero-wordmark{top:78px;font-size:clamp(3.2rem,15vw,9rem);width:100%;letter-spacing:-.095em}
+ .hero{padding-top:145px}
+}
+@media(prefers-reduced-motion:reduce){
+ #intro-stage{display:none!important}
+ .site{opacity:1!important;transform:none!important}
+ .hero-grid>div:first-child,.hero-grid>.portrait{opacity:1!important;transform:none!important;animation:none!important}
+ .hero-wordmark{opacity:.42;animation:none!important}
+ .reveal{opacity:1;transform:none;transition:none}
+}
+
 </style>
 </head>
 <body class="intro-locked">
@@ -99,66 +143,100 @@ body.hero-motion .hero-wordmark{animation:wordmarkSpring .65s cubic-bezier(.22,1
 <canvas id="particles" aria-hidden="true"></canvas><div class="site">
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home">HY<span>.</span></a><nav class="navlinks" id="navlinks" aria-label="Primary navigation"><a href="#about">About</a><a href="#work">Projects</a><a href="#systems">Systems</a><a href="#contact">Contact</a></nav><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
 <main>
-<section class="hero" id="home"><div class="hero-wordmark" aria-hidden="true">PORTFOLIO</div><div class="wrap hero-grid"><div><div class="status"><i class="dot"></i> Building intelligent systems</div><p class="mono" style="margin-top:30px">Independent developer / systems builder</p><h1><span class="hello">Hello, I’m</span><span class="name">Humphrey Yusuf.</span></h1><p class="hero-copy">I build software at the intersection of artificial intelligence, algorithmic systems and thoughtful digital experiences. Focused on turning complex ideas into practical, engineered products.</p><div class="actions"><a class="btn primary" href="#work">Explore projects ↗</a><a class="btn" href="#contact">Get in touch</a></div></div><div class="portrait"><img src="assets/humphrey-yusuf.jpg" alt="Portrait of Humphrey Yusuf" width="520" height="630" fetchpriority="high" decoding="async"><div class="portrait-label"><span>HY / 001</span><span>Systems profile</span></div></div></div></section>
+<section class="hero" id="home"><div class="hero-wordmark" aria-hidden="true">PORTFOLIO</div><div class="wrap hero-grid"><div><div class="status"><i class="dot"></i> Building intelligent systems</div><p class="mono" style="margin-top:30px">Independent developer / systems builder</p><h1><span class="hello">Hello, I’m</span><span class="name">Humphrey Yusuf.</span></h1><p class="hero-copy">I build software at the intersection of artificial intelligence, algorithmic systems and thoughtful digital experiences. Focused on turning complex ideas into practical, engineered products.</p><div class="actions"><a class="btn primary" href="#work">Explore projects ↗</a><a class="btn" href="#contact">Get in touch</a></div></div><div class="portrait"><img src="./assets/humphrey-yusuf.jpg" alt="Portrait of Humphrey Yusuf" width="520" height="630" fetchpriority="high" decoding="async"><div class="portrait-label"><span>HY / 001</span><span>Systems profile</span></div></div></div></section>
 <section class="section" id="about"><div class="wrap"><div class="section-head"><div><span class="mono">01 / The operator</span><h2>About me</h2></div><span class="section-index">PROFILE_001</span></div><div class="about-grid"><div class="about-lead">Engineering ideas into systems that think, adapt and perform.</div><div><p class="about-text">My work explores practical applications of software engineering, automation and AI. I am interested in systems that do more than demonstrate an idea: systems with clear architecture, measurable behaviour and a path toward real-world use.</p><p class="about-text">From multi-agent workflows and market analysis engines to Android interfaces, I approach each project with an emphasis on modularity, reliability and continuous improvement.</p><div class="principles"><div class="principle"><span class="mono">01</span><b>Systems thinking</b><p>Designing connected components with clear responsibilities.</p></div><div class="principle"><span class="mono">02</span><b>Applied intelligence</b><p>Using models and automation to solve concrete problems.</p></div><div class="principle"><span class="mono">03</span><b>Iterative delivery</b><p>Testing, measuring and improving through implementation.</p></div></div></div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head"><div><span class="mono">02 / Selected work</span><h2>Flagship system</h2></div><span class="section-index">PROJECT_001</span></div><div class="project-feature"><div class="feature-copy"><span class="mono">Autonomous AI / Multi-agent</span><h3>Autonomous Memecoin Agent</h3><p>A modular agent architecture for observing market conditions, coordinating analysis and managing an automated decision workflow. The system is structured around independent layers so that data collection, evaluation and execution logic can be developed and tested separately.</p><div class="tags"><span class="tag">Python</span><span class="tag">Multi-agent</span><span class="tag">Automation</span><span class="tag">Market data</span></div></div><div class="architecture"><div class="layer"><span>01 / DATA INGESTION</span><small>INPUT</small></div><div class="layer"><span>02 / SIGNAL ANALYSIS</span><small>INTELLIGENCE</small></div><div class="layer"><span>03 / AGENT ORCHESTRATION</span><small>COORDINATION</small></div><div class="layer"><span>04 / RISK EVALUATION</span><small>CONTROL</small></div><div class="layer"><span>05 / EXECUTION INTERFACE</span><small>OUTPUT</small></div><div class="layer"><span>06 / MONITORING</span><small>FEEDBACK</small></div></div></div>
 <div class="cards" style="margin-top:15px"><article class="card"><div class="card-top"><span>PROJECT / 02</span><span>◈</span></div><h3>MT5 Algorithmic Trading</h3><p>Development of automated trading tools and structured strategy logic for MetaTrader 5, with attention to signal handling, execution rules and risk controls.</p><div class="tags"><span class="tag">MQL5</span><span class="tag">Trading systems</span></div></article><article class="card"><div class="card-top"><span>PROJECT / 03</span><span>◈</span></div><h3>VELTRIX AI Analyst</h3><p>A football analysis and prediction platform exploring statistical modelling, fixture data pipelines, forecast generation and a native Android experience.</p><div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">ML</span></div></article><article class="card"><div class="card-top"><span>PROJECT / 04</span><span>◈</span></div><h3>Dynamic Island Interface</h3><p>An Android interface experiment focused on contextual system feedback, compact interactions and a polished mobile user experience.</p><div class="tags"><span class="tag">Android</span><span class="tag">UI engineering</span></div></article></div></div></section>
 <section class="section" id="systems"><div class="wrap"><div class="section-head"><div><span class="mono">03 / Capabilities</span><h2>Systems matrix</h2></div><span class="section-index">MODULES_006</span></div><div class="matrix"><article class="module"><span class="num">M_01</span><h3>Market signal processing</h3><p>Data ingestion, feature extraction and structured signal evaluation.</p></article><article class="module"><span class="num">M_02</span><h3>Multi-agent runtime</h3><p>Role-based agents, orchestration patterns and coordinated workflows.</p></article><article class="module"><span class="num">M_03</span><h3>Prediction pipelines</h3><p>Fixture data, statistical models, forecast validation and monitoring.</p></article><article class="module"><span class="num">M_04</span><h3>Android engineering</h3><p>Kotlin, Jetpack Compose and responsive native application interfaces.</p></article><article class="module"><span class="num">M_05</span><h3>Data architecture</h3><p>Structured storage, ingestion workflows and modular service boundaries.</p></article><article class="module"><span class="num">M_06</span><h3>Delivery workflows</h3><p>Version control, CI workflows, deployment and iterative release practices.</p></article></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="contact"><div><span class="mono">04 / Establish connection</span><h2>Have a system<br>to build?</h2><p>For collaborations, technical projects and professional enquiries.</p><a class="email" href="mailto:humphrery87@gmail.com">humphrery87@gmail.com</a></div><div class="actions"><a class="btn primary" href="mailto:humphrery87@gmail.com">Send an email ↗</a><a class="btn" href="https://github.com/Nexora-Apparel" target="_blank" rel="noreferrer">GitHub ↗</a></div></div><footer class="footer"><span>© <span id="year"></span> HUMPHREY YUSUF</span><span>DESIGNED / ENGINEERED WITH INTENT</span><a href="#home">BACK TO TOP ↑</a></footer></div></section>
 </main></div>
+
 <script>
-(() => {
-  const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d',{alpha:true});
-  const overlay=document.getElementById('intro-stage'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const INTRO_END=1800,ORBIT_END=1400,COUNT=55,colors=['#E11D48','#22D3EE','#FACC15','#FFFFFF'];
-  let w=0,h=0,dpr=1,flock=[],pointer={x:0,y:0,active:false},start=performance.now(),raf=0,burstStarted=false;
-  const rand=(a,b)=>a+Math.random()*(b-a),limit=(v,max)=>Math.hypot(v.x,v.y)>max;
-  function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);if(!flock.length)init()}
-  function init(){const cx=w/2,cy=h/2;flock=Array.from({length:COUNT},(_,i)=>({x:cx+Math.cos(i/COUNT*Math.PI*2)*90,y:cy+Math.sin(i/COUNT*Math.PI*2)*90,vx:0,vy:0,angle:0,orbit:i/COUNT*Math.PI*2,spin:rand(.004,.007),size:rand(.85,1.12),color:colors[i%colors.length],seed:rand(0,Math.PI*2),launched:false}))}
-  function pointerMove(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true}
-  addEventListener('pointermove',pointerMove,{passive:true});addEventListener('pointerdown',pointerMove,{passive:true});
-  addEventListener('pointerup',()=>pointer.active=false,{passive:true});addEventListener('pointercancel',()=>pointer.active=false,{passive:true});
-  addEventListener('pointerleave',()=>pointer.active=false,{passive:true});addEventListener('resize',resize,{passive:true});resize();
-  function beginHero(){document.body.classList.add('hero-motion')}
-  function unlock(){document.body.classList.remove('intro-locked')}
-  if(reduced){overlay.classList.add('intro-fade');beginHero();unlock()}
-  else{setTimeout(()=>{beginHero();overlay.classList.add('intro-fade')},ORBIT_END);setTimeout(unlock,INTRO_END)}
-  function triangle(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(-4,-2.5);ctx.lineTo(-4,2.5);ctx.closePath();ctx.fillStyle=p.color;ctx.fill();ctx.restore()}
-  function animate(now){
-    const elapsed=now-start,orbiting=!reduced&&elapsed<ORBIT_END,bursting=!reduced&&elapsed>=ORBIT_END&&elapsed<INTRO_END;
-    ctx.clearRect(0,0,w,h);
-    for(let i=0;i<flock.length;i++){
-      const p=flock[i];
-      if(orbiting){p.orbit+=p.spin*(1+(i%4)*.08);p.x=w/2+Math.cos(p.orbit)*90;p.y=h/2+Math.sin(p.orbit)*90;p.angle=p.orbit+Math.PI/2;triangle(p);continue}
-      if(!p.launched){
-        const a=Math.atan2(p.y-h/2,p.x-w/2)+rand(-.12,.12),speed=bursting?rand(8.5,12):rand(1.2,2.8);
-        p.vx=Math.cos(a)*speed;p.vy=Math.sin(a)*speed;p.launched=true;
-      }
-      let sx=0,sy=0,ax=0,ay=0,cx=0,cy=0,n=0;
-      for(let j=0;j<flock.length;j++){if(i===j)continue;const q=flock[j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
-        if(d<110){n++;ax+=q.vx;ay+=q.vy;cx+=q.x;cy+=q.y;if(d>0&&d<28){sx-=dx/d;sy-=dy/d}}
-      }
-      let steerX=sx*.085,steerY=sy*.085;
-      if(n){steerX+=(ax/n-p.vx)*.045+(cx/n-p.x)*.00075;steerY+=(ay/n-p.vy)*.045+(cy/n-p.y)*.00075}
-      const drift=now*.00022+p.seed;steerX+=Math.cos(drift)*.012;steerY+=Math.sin(drift*.9)*.012;
-      if(pointer.active){const dx=pointer.x-p.x,dy=pointer.y-p.y,d=Math.hypot(dx,dy)||1;if(d<220){const pull=(1-d/220)*.12;steerX+=dx/d*pull;steerY+=dy/d*pull}}
-      p.vx+=steerX;p.vy+=steerY;
-      if(bursting){const t=(elapsed-ORBIT_END)/(INTRO_END-ORBIT_END),speed=Math.hypot(p.vx,p.vy)||1,target=9.5+(3.2-9.5)*t;p.vx=p.vx/speed*target;p.vy=p.vy/speed*target}
-      else{const speed=Math.hypot(p.vx,p.vy)||.001;if(speed>3.2){p.vx=p.vx/speed*3.2;p.vy=p.vy/speed*3.2}}
-      p.x+=p.vx;p.y+=p.vy;
-      if(p.x<-8)p.x=w+8;else if(p.x>w+8)p.x=-8;if(p.y<-8)p.y=h+8;else if(p.y>h+8)p.y=-8;
-      p.angle=Math.atan2(p.vy,p.vx);triangle(p);
-    }
-    raf=requestAnimationFrame(animate);
+(()=>{
+ const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d',{alpha:true});
+ const overlay=document.getElementById('intro-stage'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const COUNT=18,colors=['#E11D48','#22D3EE','#FFFFFF','#94A3B8'];
+ let w=0,h=0,dpr=1,particles=[],start=performance.now(),pointer={x:0,y:0,active:false},frame=0;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!particles.length)init();
+ }
+ function init(){
+  particles=Array.from({length:COUNT},(_,i)=>{
+   const a=i/COUNT*Math.PI*2;
+   return {x:w/2+Math.cos(a)*70,y:h/2+Math.sin(a)*70,
+    vx:0,vy:0,angle:a+Math.PI/2,color:colors[i%colors.length],i,
+    ox:Math.cos(a)*15,oy:Math.sin(a)*10};
+  });
+ }
+ function setPointer(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true}
+ addEventListener('pointerdown',setPointer,{passive:true});
+ addEventListener('pointermove',e=>{if(pointer.active)setPointer(e)},{passive:true});
+ addEventListener('pointerup',()=>pointer.active=false,{passive:true});
+ addEventListener('pointercancel',()=>pointer.active=false,{passive:true});
+ addEventListener('pointerleave',()=>pointer.active=false,{passive:true});
+ addEventListener('resize',resize,{passive:true});resize();
+ function assemble(){
+  document.body.classList.add('page-assembled');
+  overlay.classList.add('intro-fade');
+  document.body.classList.remove('intro-locked');
+ }
+ if(reduced){assemble()}
+ else{setTimeout(assemble,1000)}
+ function drawTriangle(p){
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+  ctx.beginPath();ctx.moveTo(3.5,0);ctx.lineTo(-3.5,-2.2);ctx.lineTo(-3.5,2.2);ctx.closePath();
+  ctx.fillStyle=p.color;ctx.fill();ctx.restore();
+ }
+ function animate(now){
+  const elapsed=now-start,orbiting=!reduced&&elapsed<1000;
+  ctx.clearRect(0,0,w,h);
+  if(orbiting){
+   particles.forEach((p,i)=>{
+    const a=i/COUNT*Math.PI*2+elapsed*.00135;
+    p.x=w/2+Math.cos(a)*70;p.y=h/2+Math.sin(a)*70;p.angle=a+Math.PI/2;drawTriangle(p);
+   });
+  }else{
+   const t=now*.00022,cx=w*.5+Math.sin(t*.82)*w*.23,cy=h*.48+Math.cos(t*1.17)*h*.22;
+   const targetX=pointer.active?pointer.x:cx,targetY=pointer.active?pointer.y:cy;
+   const formation=now*.00075;
+   let avgVx=0,avgVy=0;
+   particles.forEach(p=>{avgVx+=p.vx;avgVy+=p.vy});
+   avgVx/=COUNT;avgVy/=COUNT;
+   particles.forEach(p=>{
+    const a=p.i/COUNT*Math.PI*2+formation*.18;
+    const ox=Math.cos(a)*16,oy=Math.sin(a)*10;
+    const tx=targetX+ox,ty=targetY+oy;
+    const dx=tx-p.x,dy=ty-p.y;
+    // Strong cohesion to one moving centroid and alignment across the compact school.
+    p.vx+=(dx*.018)+(avgVx-p.vx)*.075;
+    p.vy+=(dy*.018)+(avgVy-p.vy)*.075;
+    const speed=Math.hypot(p.vx,p.vy);
+    if(speed>2.4){p.vx=p.vx/speed*2.4;p.vy=p.vy/speed*2.4}
+    if(speed<.35){p.vx+=Math.cos(t+p.i)*.045;p.vy+=Math.sin(t+p.i)*.045}
+    p.x+=p.vx;p.y+=p.vy;
+    // Soft wrap preserves one compact flock instead of edge collisions or particle rain.
+    if(p.x<-30)p.x=w+30;if(p.x>w+30)p.x=-30;
+    if(p.y<-30)p.y=h+30;if(p.y>h+30)p.y=-30;
+    p.angle=Math.atan2(p.vy,p.vx);drawTriangle(p);
+   });
   }
-  if(!reduced)raf=requestAnimationFrame(animate);
-  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});
-  const targets=document.querySelectorAll('#about h2,#work h2,#systems h2,#contact h2,.about-lead,.principle,.project-feature,.architecture .layer,.card,.module,.contact,.footer');
-  targets.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*90+'ms';observer.observe(el)});
-  const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
-  menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
-  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
-  document.getElementById('year').textContent=new Date().getFullYear();
+  frame=requestAnimationFrame(animate);
+ }
+ if(!reduced)frame=requestAnimationFrame(animate);
+ else{particles.forEach(p=>{p.x=w/2+p.ox;p.y=h/2+p.oy;drawTriangle(p)})}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+ },{threshold:.1});
+ const targets=document.querySelectorAll('#about h2,#work h2,#systems h2,#contact h2,.about-lead,.principle,.project-feature,.architecture .layer,.card,.module,.contact,.footer');
+ targets.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%2)*55+'ms';observer.observe(el)});
+ const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+ menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
+ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+ document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 </body></html>

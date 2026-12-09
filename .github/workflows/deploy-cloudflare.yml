@@ -34,6 +34,25 @@ jobs:
         if: steps.credentials.outputs.configured == 'true'
         uses: actions/checkout@v4
 
+      - name: Validate portfolio HTML and inline JavaScript
+        if: steps.credentials.outputs.configured == 'true'
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if ((html.match(/<html\\b/gi) || []).length !== 1 ||
+              (html.match(/<\\/html>/gi) || []).length !== 1 ||
+              (html.match(/<body\\b/gi) || []).length !== 1 ||
+              (html.match(/<\\/body>/gi) || []).length !== 1 ||
+              scripts.length !== 1) {
+            throw new Error('HTML document structure or inline script count is invalid');
+          }
+          fs.writeFileSync('/tmp/portfolio-inline.js', scripts[0][1]);
+          NODE
+          node --check /tmp/portfolio-inline.js
+
       - name: Deploy static site to Cloudflare Workers
         if: steps.credentials.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v3

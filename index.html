@@ -346,6 +346,111 @@ body,body.intro-locked{height:auto!important;min-height:100%!important;overflow-
  html{scroll-behavior:auto!important}
 }
 
+
+/* Layout correction: the wordmark is a real row above the hero grid. */
+.hero{
+  display:block!important;
+  min-height:0!important;
+  padding:112px 0 76px!important;
+  overflow:visible!important;
+}
+.hero-wordmark{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  top:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 auto 28px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  font:800 clamp(4rem,16vw,12rem)/.82 var(--display)!important;
+  letter-spacing:-.095em!important;
+  color:#E11D48!important;
+  opacity:.9!important;
+  transform:none!important;
+  animation:none!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.hero-grid{
+  position:relative!important;
+  z-index:2!important;
+  margin-top:0!important;
+  align-items:center!important;
+}
+.portrait{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+.portrait img{
+  filter:contrast(1.08) saturate(.82)!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  object-fit:cover!important;
+}
+.portrait:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  inset:0!important;
+  border:0!important;
+  background:linear-gradient(to top,#050505 5%,transparent 45%)!important;
+  mix-blend-mode:normal!important;
+  pointer-events:none!important;
+}
+.portrait:after{
+  z-index:2!important;
+  inset:15px!important;
+  border:1px solid #E11D4870!important;
+  box-shadow:0 0 30px #E11D4820 inset!important;
+}
+.portrait-label{z-index:3!important;text-shadow:0 2px 14px #000!important}
+.scroll-reactive{
+  --scroll-y:36px;
+  --scroll-scale:.96;
+  --scroll-glow:0;
+  transform:translate3d(0,var(--scroll-y),0) scale(var(--scroll-scale));
+  transform-origin:50% 50%;
+  will-change:transform,box-shadow,border-color;
+  border-color:rgba(225,29,72,calc(var(--scroll-glow)*.92));
+  box-shadow:0 0 0 1px rgba(225,29,72,calc(var(--scroll-glow)*.48)),
+             0 12px 38px rgba(225,29,72,calc(var(--scroll-glow)*.15));
+}
+.card.scroll-reactive:hover,.module.scroll-reactive:hover,
+.principle.scroll-reactive:hover,.layer.scroll-reactive:hover{
+  transform:translate3d(0,calc(var(--scroll-y) - 5px),0) scale(var(--scroll-scale));
+  border-color:#E11D48;
+  box-shadow:0 10px 35px #E11D4828,0 0 0 1px #E11D4830;
+}
+@media(max-width:800px){
+  .hero{padding:94px 0 54px!important;min-height:0!important}
+  .hero-wordmark{
+    margin:0 auto 20px!important;
+    font-size:clamp(3.2rem,15vw,6.2rem)!important;
+    letter-spacing:-.09em!important;
+    line-height:.86!important;
+  }
+  .hero-grid{gap:20px!important}
+  .hero-grid>div:first-child{min-width:0}
+  .hero h1{margin:8px 0 12px!important}
+  .hero-copy{font-size:14px;line-height:1.68}
+  .actions{margin-top:20px!important;flex-wrap:nowrap!important;gap:8px!important}
+  .actions .btn{flex:1 1 0;min-width:0;justify-content:center;padding:13px 8px;font-size:9px;white-space:nowrap}
+  .hero-grid>.portrait{width:100%!important;max-width:360px!important;aspect-ratio:4/3!important;max-height:310px!important;margin:0 auto!important}
+}
+@media(max-width:380px){
+  .hero-wordmark{font-size:3.05rem!important}
+  .hero h1 .name{font-size:1.28rem!important}
+  .actions .btn{font-size:8px;padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-reactive{transform:none!important;will-change:auto;box-shadow:none!important}
+}
+
 </style>
 </head>
 <body class="intro-locked">
@@ -481,11 +586,53 @@ body,body.intro-locked{height:auto!important;min-height:100%!important;overflow-
   });
  },{passive:true});
 
- const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
- },{threshold:.1});
- const targets=document.querySelectorAll('#about h2,#work h2,#systems h2,#contact h2,.about-lead,.principle,.project-feature,.architecture .layer,.card,.module,.contact,.footer');
- targets.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%2)*55+'ms';observer.observe(el)});
+
+ // Reversible viewport-centred scroll motion. Native document scrolling is untouched.
+ const motionTargets=[...document.querySelectorAll(
+  '.section-head,.about-lead,.principle,.project-feature,.architecture .layer,.card,.module,.contact,.footer'
+ )];
+ const motionState=new Map();
+ motionTargets.forEach(el=>{
+  el.classList.remove('reveal','visible');
+  el.classList.add('scroll-reactive');
+  motionState.set(el,{y:36,scale:.96,glow:0});
+ });
+ let motionFrame=0,lastScrollY=window.scrollY,lastScrollTime=performance.now(),scrollVelocity=0;
+ const clampMotion=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function requestMotion(){
+  if(!motionFrame) motionFrame=requestAnimationFrame(updateScrollMotion);
+ }
+ function updateScrollMotion(now){
+  motionFrame=0;
+  const vh=window.innerHeight||1;
+  let moving=false;
+  const dt=Math.max(1,now-lastScrollTime);
+  const currentY=window.scrollY;
+  scrollVelocity=scrollVelocity*.78+((currentY-lastScrollY)/dt)*.22;
+  lastScrollY=currentY;lastScrollTime=now;
+  const directionalParallax=clampMotion(scrollVelocity*18,-5,5);
+  for(const el of motionTargets){
+   const rect=el.getBoundingClientRect();
+   const center=rect.top+rect.height*.5;
+   const proximity=clampMotion(1-Math.abs(center-vh*.5)/(vh*.72),0,1);
+   const targetY=(1-proximity)*36+directionalParallax;
+   const targetScale=.96+proximity*.04;
+   const targetGlow=clampMotion((proximity-.34)/.66,0,1);
+   const state=motionState.get(el);
+   state.y+=(targetY-state.y)*.18;
+   state.scale+=(targetScale-state.scale)*.18;
+   state.glow+=(targetGlow-state.glow)*.2;
+   el.style.setProperty('--scroll-y',state.y.toFixed(2)+'px');
+   el.style.setProperty('--scroll-scale',state.scale.toFixed(4));
+   el.style.setProperty('--scroll-glow',state.glow.toFixed(3));
+   if(Math.abs(targetY-state.y)>.12||Math.abs(targetScale-state.scale)>.001||Math.abs(targetGlow-state.glow)>.01) moving=true;
+  }
+  scrollVelocity*=.78;
+  if(moving) requestMotion();
+ }
+ addEventListener('scroll',requestMotion,{passive:true});
+ addEventListener('resize',requestMotion,{passive:true});
+ requestMotion();
  const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
  menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));

@@ -136,6 +136,44 @@ body.page-assembled .hero-wordmark{animation:bannerDrop .72s cubic-bezier(.16,1,
  .reveal{opacity:1;transform:none;transition:none}
 }
 
+
+/* Final visual corrections: clean portrait, compact hero, 22-particle release */
+.hero{min-height:0;padding:142px 0 78px;align-items:center}
+.hero-wordmark{top:88px;left:50%;width:100%;font-size:clamp(4rem,16vw,12rem);line-height:.82;letter-spacing:-.095em;opacity:.22;z-index:0}
+.hero-grid{gap:46px;z-index:1}
+.hero-grid>div:first-child{opacity:1!important;transform:none!important;animation:none!important}
+.hero-grid>.portrait{opacity:1!important;transform:none!important;animation:none!important}
+.hero h1{margin:8px 0 15px;font-size:clamp(48px,6.6vw,82px);line-height:1.02}
+.hero h1 .hello{display:inline;color:#fff;font-size:.42em;line-height:1;letter-spacing:-.045em;margin:0 .14em 0 0;vertical-align:middle}
+.hero h1 .name{display:inline-block;color:#fff;background:#E11D48;padding:.035em .14em .075em;line-height:1;letter-spacing:-.075em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-copy{margin-top:0}
+.portrait{position:relative;isolation:isolate;overflow:hidden;border-color:#E11D48;box-shadow:0 0 0 1px #E11D4840,0 0 72px 22px #E11D4840,0 20px 75px #E11D4828}
+.portrait img{filter:contrast(1.08) saturate(1.05)!important;opacity:1!important;mix-blend-mode:normal!important;object-fit:cover!important;object-position:center top!important}
+.portrait:before{inset:0!important;border:0!important;background:none!important;mix-blend-mode:normal!important;z-index:1}
+.portrait:after{inset:15px;border:1px solid #E11D4880;box-shadow:0 0 34px #E11D4820 inset}
+.site{transform:scale(1.18);transform-origin:50% 0;opacity:0;will-change:transform,opacity}
+body.page-assembled .site{animation:cameraPullback .7s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes cameraPullback{from{transform:scale(1.18);opacity:0}to{transform:scale(1);opacity:1}}
+body.page-assembled .hero-grid>div:first-child,body.page-assembled .hero-grid>.portrait{opacity:1!important;transform:none!important;animation:none!important}
+body.page-assembled .hero-wordmark{animation:none!important}
+.reveal{filter:none!important}
+@media(max-width:800px){
+ .hero{padding:132px 0 70px}
+ .hero-wordmark{top:80px;font-size:clamp(4rem,16vw,12rem);opacity:.22}
+ .hero-grid{gap:30px}
+ .hero h1{font-size:clamp(43px,9vw,68px)}
+}
+@media(max-width:520px){
+ .hero{padding:122px 0 64px}
+ .hero-wordmark{top:74px;font-size:clamp(3.6rem,16vw,12rem)}
+ .hero h1{font-size:clamp(39px,9vw,54px)}
+ .portrait{width:min(100%,270px);margin:0 auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .site{opacity:1!important;transform:none!important;animation:none!important}
+ .hero-grid>div:first-child,.hero-grid>.portrait{opacity:1!important;transform:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body class="intro-locked">
@@ -143,7 +181,7 @@ body.page-assembled .hero-wordmark{animation:bannerDrop .72s cubic-bezier(.16,1,
 <canvas id="particles" aria-hidden="true"></canvas><div class="site">
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home">HY<span>.</span></a><nav class="navlinks" id="navlinks" aria-label="Primary navigation"><a href="#about">About</a><a href="#work">Projects</a><a href="#systems">Systems</a><a href="#contact">Contact</a></nav><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
 <main>
-<section class="hero" id="home"><div class="hero-wordmark" aria-hidden="true">PORTFOLIO</div><div class="wrap hero-grid"><div><div class="status"><i class="dot"></i> Building intelligent systems</div><p class="mono" style="margin-top:30px">Independent developer / systems builder</p><h1><span class="hello">Hello, I’m</span><span class="name">Humphrey Yusuf.</span></h1><p class="hero-copy">I build software at the intersection of artificial intelligence, algorithmic systems and thoughtful digital experiences. Focused on turning complex ideas into practical, engineered products.</p><div class="actions"><a class="btn primary" href="#work">Explore projects ↗</a><a class="btn" href="#contact">Get in touch</a></div></div><div class="portrait"><img src="./Screenshot_2026-12-08-21-40-25-99_40deb401b9ffe8e1df2f1cc5ba480b12.jpg" alt="Portrait of Humphrey Yusuf" width="520" height="630" fetchpriority="high" decoding="async"><div class="portrait-label"><span>HY / 001</span><span>Systems profile</span></div></div></div></section>
+<section class="hero" id="home"><div class="hero-wordmark" aria-hidden="true">PORTFOLIO</div><div class="wrap hero-grid"><div><div class="status"><i class="dot"></i> Building intelligent systems</div><p class="mono" style="margin-top:30px">Independent developer / systems builder</p><h1><span class="hello">Hello, I’m</span><span class="name">HUMPHREY YUSUF</span></h1><p class="hero-copy">I build software at the intersection of artificial intelligence, algorithmic systems and thoughtful digital experiences. Focused on turning complex ideas into practical, engineered products.</p><div class="actions"><a class="btn primary" href="#work">Explore projects ↗</a><a class="btn" href="#contact">Get in touch</a></div></div><div class="portrait"><img src="./Screenshot_2026-12-08-21-40-25-99_40deb401b9ffe8e1df2f1cc5ba480b12.jpg" alt="Portrait of Humphrey Yusuf" width="520" height="630" fetchpriority="high" decoding="async"><div class="portrait-label"><span>HY / 001</span><span>Systems profile</span></div></div></div></section>
 <section class="section" id="about"><div class="wrap"><div class="section-head"><div><span class="mono">01 / The operator</span><h2>About me</h2></div><span class="section-index">PROFILE_001</span></div><div class="about-grid"><div class="about-lead">Engineering ideas into systems that think, adapt and perform.</div><div><p class="about-text">My work explores practical applications of software engineering, automation and AI. I am interested in systems that do more than demonstrate an idea: systems with clear architecture, measurable behaviour and a path toward real-world use.</p><p class="about-text">From multi-agent workflows and market analysis engines to Android interfaces, I approach each project with an emphasis on modularity, reliability and continuous improvement.</p><div class="principles"><div class="principle"><span class="mono">01</span><b>Systems thinking</b><p>Designing connected components with clear responsibilities.</p></div><div class="principle"><span class="mono">02</span><b>Applied intelligence</b><p>Using models and automation to solve concrete problems.</p></div><div class="principle"><span class="mono">03</span><b>Iterative delivery</b><p>Testing, measuring and improving through implementation.</p></div></div></div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head"><div><span class="mono">02 / Selected work</span><h2>Flagship system</h2></div><span class="section-index">PROJECT_001</span></div><div class="project-feature"><div class="feature-copy"><span class="mono">Autonomous AI / Multi-agent</span><h3>Autonomous Memecoin Agent</h3><p>A modular agent architecture for observing market conditions, coordinating analysis and managing an automated decision workflow. The system is structured around independent layers so that data collection, evaluation and execution logic can be developed and tested separately.</p><div class="tags"><span class="tag">Python</span><span class="tag">Multi-agent</span><span class="tag">Automation</span><span class="tag">Market data</span></div></div><div class="architecture"><div class="layer"><span>01 / DATA INGESTION</span><small>INPUT</small></div><div class="layer"><span>02 / SIGNAL ANALYSIS</span><small>INTELLIGENCE</small></div><div class="layer"><span>03 / AGENT ORCHESTRATION</span><small>COORDINATION</small></div><div class="layer"><span>04 / RISK EVALUATION</span><small>CONTROL</small></div><div class="layer"><span>05 / EXECUTION INTERFACE</span><small>OUTPUT</small></div><div class="layer"><span>06 / MONITORING</span><small>FEEDBACK</small></div></div></div>
 <div class="cards" style="margin-top:15px"><article class="card"><div class="card-top"><span>PROJECT / 02</span><span>◈</span></div><h3>MT5 Algorithmic Trading</h3><p>Development of automated trading tools and structured strategy logic for MetaTrader 5, with attention to signal handling, execution rules and risk controls.</p><div class="tags"><span class="tag">MQL5</span><span class="tag">Trading systems</span></div></article><article class="card"><div class="card-top"><span>PROJECT / 03</span><span>◈</span></div><h3>VELTRIX AI Analyst</h3><p>A football analysis and prediction platform exploring statistical modelling, fixture data pipelines, forecast generation and a native Android experience.</p><div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">ML</span></div></article><article class="card"><div class="card-top"><span>PROJECT / 04</span><span>◈</span></div><h3>Dynamic Island Interface</h3><p>An Android interface experiment focused on contextual system feedback, compact interactions and a polished mobile user experience.</p><div class="tags"><span class="tag">Android</span><span class="tag">UI engineering</span></div></article></div></div></section>
@@ -155,9 +193,10 @@ body.page-assembled .hero-wordmark{animation:bannerDrop .72s cubic-bezier(.16,1,
 (()=>{
  const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d',{alpha:true});
  const overlay=document.getElementById('intro-stage'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const COUNT=18,colors=['#E11D48','#22D3EE','#FFFFFF','#94A3B8'];
- let w=0,h=0,dpr=1,particles=[],start=performance.now(),pointer={x:0,y:0,active:false},frame=0;
+ const COUNT=22,colors=['#E11D48','#22D3EE','#FFFFFF','#94A3B8'];
+ let w=0,h=0,dpr=1,particles=[],start=performance.now(),pointer={x:0,y:0,active:false},raf=0,released=false;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const hypot=Math.hypot;
  function resize(){
   dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
@@ -167,9 +206,8 @@ body.page-assembled .hero-wordmark{animation:bannerDrop .72s cubic-bezier(.16,1,
  function init(){
   particles=Array.from({length:COUNT},(_,i)=>{
    const a=i/COUNT*Math.PI*2;
-   return {x:w/2+Math.cos(a)*70,y:h/2+Math.sin(a)*70,
-    vx:0,vy:0,angle:a+Math.PI/2,color:colors[i%colors.length],i,
-    ox:Math.cos(a)*15,oy:Math.sin(a)*10};
+   return {x:w/2+Math.cos(a)*70,y:h/2+Math.sin(a)*70,vx:0,vy:0,angle:a+Math.PI/2,
+    color:colors[i%colors.length],i,phase:i/COUNT*Math.PI*2};
   });
  }
  function setPointer(e){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true}
@@ -184,50 +222,74 @@ body.page-assembled .hero-wordmark{animation:bannerDrop .72s cubic-bezier(.16,1,
   overlay.classList.add('intro-fade');
   document.body.classList.remove('intro-locked');
  }
- if(reduced){assemble()}
- else{setTimeout(assemble,1000)}
+ function releaseFlock(){
+  if(released)return;released=true;
+  particles.forEach(p=>{
+   const dx=p.x-w/2,dy=p.y-h/2,d=hypot(dx,dy)||1;
+   const radial=Math.atan2(dy,dx),tangent=radial+(p.i%2?1:-1)*.7;
+   p.vx=Math.cos(radial)*1.55+Math.cos(tangent)*.62;
+   p.vy=Math.sin(radial)*1.55+Math.sin(tangent)*.62;
+  });
+ }
+ if(reduced){assemble();released=true}
+ else{setTimeout(()=>{releaseFlock();assemble()},800)}
  function drawTriangle(p){
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
-  ctx.beginPath();ctx.moveTo(3.5,0);ctx.lineTo(-3.5,-2.2);ctx.lineTo(-3.5,2.2);ctx.closePath();
-  ctx.fillStyle=p.color;ctx.fill();ctx.restore();
+  ctx.beginPath();ctx.moveTo(3.5,0);ctx.lineTo(-3.5,-2.25);ctx.lineTo(-3.5,2.25);
+  ctx.closePath();ctx.fillStyle=p.color;ctx.fill();ctx.restore();
+ }
+ function drawRing(elapsed){
+  particles.forEach((p,i)=>{
+   const a=p.phase+elapsed*.0018;
+   p.x=w/2+Math.cos(a)*70;p.y=h/2+Math.sin(a)*70;p.angle=a+Math.PI/2;
+   drawTriangle(p);
+  });
+ }
+ function flockStep(now){
+  const t=now*.00035,neighbors=particles.map(()=>({x:0,y:0,vx:0,vy:0,n:0,sx:0,sy:0}));
+  // Build local neighbourhoods for separation, alignment and cohesion.
+  for(let i=0;i<COUNT;i++)for(let j=i+1;j<COUNT;j++){
+   const a=particles[i],b=particles[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+   if(d2<155*155){
+    const A=neighbors[i],B=neighbors[j];A.x+=b.x;A.y+=b.y;A.vx+=b.vx;A.vy+=b.vy;A.n++;
+    B.x+=a.x;B.y+=a.y;B.vx+=a.vx;B.vy+=a.vy;B.n++;
+    if(d2<38*38&&d2>0){A.sx-=dx/d2*520;A.sy-=dy/d2*520;B.sx+=dx/d2*520;B.sy+=dy/d2*520}
+   }
+  }
+  particles.forEach((p,i)=>{
+   const n=neighbors[i];let ax=0,ay=0;
+   if(n.n){
+    ax+=(n.x/n.n-p.x)*.00065+(n.vx/n.n-p.vx)*.024+n.sx*.018;
+    ay+=(n.y/n.n-p.y)*.00065+(n.vy/n.n-p.vy)*.024+n.sy*.018;
+   }
+   // Individual phase-offset waypoints spread the flock over the full viewport.
+   const tx=w*(.08+.84*(.5+.5*Math.sin(t*.72+p.phase)));
+   const ty=h*(.08+.84*(.5+.5*Math.sin(t*.91+p.phase*1.37+1.1)));
+   ax+=(tx-p.x)*.00042+Math.cos(t+p.phase)*.018;
+   ay+=(ty-p.y)*.00042+Math.sin(t*1.13+p.phase)*.018;
+   if(pointer.active){
+    const dx=pointer.x-p.x,dy=pointer.y-p.y,d=hypot(dx,dy);
+    if(d<300){const pull=(1-d/300)*.00095;ax+=dx*pull;ay+=dy*pull}
+   }
+   const accel=hypot(ax,ay);if(accel>.075){ax=ax/accel*.075;ay=ay/accel*.075}
+   p.vx+=ax;p.vy+=ay;
+   const speed=hypot(p.vx,p.vy);
+   if(speed>2.4){p.vx=p.vx/speed*2.4;p.vy=p.vy/speed*2.4}
+   else if(speed<.78){const a=p.phase+t*2;p.vx+=Math.cos(a)*.035;p.vy+=Math.sin(a)*.035}
+   p.x+=p.vx;p.y+=p.vy;
+   const margin=12;
+   if(p.x<-margin)p.x=w+margin;if(p.x>w+margin)p.x=-margin;
+   if(p.y<-margin)p.y=h+margin;if(p.y>h+margin)p.y=-margin;
+   p.angle=Math.atan2(p.vy,p.vx);drawTriangle(p);
+  });
  }
  function animate(now){
-  const elapsed=now-start,orbiting=!reduced&&elapsed<1000;
   ctx.clearRect(0,0,w,h);
-  if(orbiting){
-   particles.forEach((p,i)=>{
-    const a=i/COUNT*Math.PI*2+elapsed*.00135;
-    p.x=w/2+Math.cos(a)*70;p.y=h/2+Math.sin(a)*70;p.angle=a+Math.PI/2;drawTriangle(p);
-   });
-  }else{
-   const t=now*.00022,cx=w*.5+Math.sin(t*.82)*w*.23,cy=h*.48+Math.cos(t*1.17)*h*.22;
-   const targetX=pointer.active?pointer.x:cx,targetY=pointer.active?pointer.y:cy;
-   const formation=now*.00075;
-   let avgVx=0,avgVy=0;
-   particles.forEach(p=>{avgVx+=p.vx;avgVy+=p.vy});
-   avgVx/=COUNT;avgVy/=COUNT;
-   particles.forEach(p=>{
-    const a=p.i/COUNT*Math.PI*2+formation*.18;
-    const ox=Math.cos(a)*16,oy=Math.sin(a)*10;
-    const tx=targetX+ox,ty=targetY+oy;
-    const dx=tx-p.x,dy=ty-p.y;
-    // Strong cohesion to one moving centroid and alignment across the compact school.
-    p.vx+=(dx*.018)+(avgVx-p.vx)*.075;
-    p.vy+=(dy*.018)+(avgVy-p.vy)*.075;
-    const speed=Math.hypot(p.vx,p.vy);
-    if(speed>2.4){p.vx=p.vx/speed*2.4;p.vy=p.vy/speed*2.4}
-    if(speed<.35){p.vx+=Math.cos(t+p.i)*.045;p.vy+=Math.sin(t+p.i)*.045}
-    p.x+=p.vx;p.y+=p.vy;
-    // Soft wrap preserves one compact flock instead of edge collisions or particle rain.
-    if(p.x<-30)p.x=w+30;if(p.x>w+30)p.x=-30;
-    if(p.y<-30)p.y=h+30;if(p.y>h+30)p.y=-30;
-    p.angle=Math.atan2(p.vy,p.vx);drawTriangle(p);
-   });
-  }
-  frame=requestAnimationFrame(animate);
+  if(!released)drawRing(now-start);else flockStep(now);
+  raf=requestAnimationFrame(animate);
  }
- if(!reduced)frame=requestAnimationFrame(animate);
- else{particles.forEach(p=>{p.x=w/2+p.ox;p.y=h/2+p.oy;drawTriangle(p)})}
+ if(!reduced)raf=requestAnimationFrame(animate);
+ else{particles.forEach(drawTriangle)}
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
  },{threshold:.1});
